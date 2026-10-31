@@ -1,4 +1,4 @@
-// xiaomi pad 5 screen
+// xiaomi pad 5 display
 output "DSI-1" {
     scale 2
     transform "270"

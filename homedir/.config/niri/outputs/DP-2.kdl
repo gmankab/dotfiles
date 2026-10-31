@@ -1,6 +1,5 @@
-// external screen that i use on my thinkpad p14s
+// external display
 output "DP-2" {
     scale 2
-    mode "2560x1440@179.999"
-    position x=0 y=0
+    mode "2880x1800@120.001"
 }

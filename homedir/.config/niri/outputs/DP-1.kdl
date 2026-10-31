@@ -1,0 +1,5 @@
+// external display
+output "DP-1" {
+    scale 2
+    mode "2880x1800@120.001"
+}

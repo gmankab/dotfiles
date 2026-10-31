@@ -1,2 +1,2 @@
-// thinkpad p14s screen
+// thinkpad p14s display
 output "eDP-1" { scale 1; }
