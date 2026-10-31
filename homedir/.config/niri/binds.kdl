@@ -1,6 +1,6 @@
 binds {
     mod+o     { toggle-overview; }
-    mod+t     { spawn "ptyxis"; }
+    mod+t     { spawn "alacritty"; }
     alt+space { spawn "fuzzel"; }
     mod+h     { focus-column-left; }
     mod+i     { focus-column-right; }
