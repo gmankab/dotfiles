@@ -1,0 +1,22 @@
+[window]
+decorations = "None"
+
+[keyboard]
+bindings = [
+  { action = "Down",             key = "N", mods = "None", mode = "Vi|~Search" },
+  { action = "Up",               key = "E", mods = "None", mode = "Vi|~Search" },
+  { action = "SemanticRightEnd", key = "E", mods = "Alt",  mode = "Vi|~Search" },
+  { action = "SearchNext",       key = "N", mods = "Alt",  mode = "Vi|~Search" },
+  { action = "ToggleViMode",     key = "E", mods = "Control" },
+  { action = "Paste",            key = "V", mods = "Control" },
+]
+
+[scrolling]
+history = 10000
+multiplier = 1
+
+[cursor]
+vi_mode_style = { shape = "Block", blinking = "Off" }
+
+[selection]
+semantic_escape_chars = ",│`|:\"' ()[]{}<>\t-_/=?"
