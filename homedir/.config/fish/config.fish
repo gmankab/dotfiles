@@ -1,6 +1,7 @@
 fish_add_path -m ~/.local/bin
 
 alias fastfetch='nix run nixpkgs#fastfetch --'
+alias delta='toolbox run delta'
 alias gitui='toolbox run gitui'
 alias glab='toolbox run glab'
 alias nvim='toolbox run nvim'
@@ -11,8 +12,10 @@ alias rg='toolbox run rg'
 
 bind y fish_clipboard_copy
 bind p fish_clipboard_paste
-bind -M default n 'down-or-search'
-bind -M default e 'up-or-search'
+bind -M insert ctrl-w backward-kill-word
+bind -M default ctrl-w backward-kill-word
+bind -M default n down-or-search
+bind -M default e up-or-search
 
 set --global fish_key_bindings fish_vi_key_bindings
 set --erase --universal fish_key_bindings
