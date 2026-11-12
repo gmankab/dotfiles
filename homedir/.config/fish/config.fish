@@ -34,15 +34,24 @@ set -x XDG_CACHE_HOME  $HOME/.cache
 set -x XDG_STATE_HOME  $HOME/.local/state
 set -x XDG_DATA_HOME   $HOME/.local/share
 
-set -x CARGO_HOME               $XDG_DATA_HOME/cargo
-set -x RUFF_CACHE_DIR           $XDG_CACHE_HOME/ruff
-set -x GIT_CONFIG_GLOBAL        $XDG_CONFIG_HOME/git/config
+set -x CODEX_HOME        $HOME/.var/app/com.openai.codex/config/codex
+set -x CODEX_SQLITE_HOME $HOME/.var/app/com.openai.codex/config/codex
+set -x WINEPREFIX        $HOME/.var/app/org.winehq.Wine/data/wine
+
 set -x ANSIBLE_HOME             $XDG_CONFIG_HOME/ansible
 set -x ANSIBLE_CONFIG           $XDG_CONFIG_HOME/ansible.cfg
 set -x ANSIBLE_GALAXY_CACHE_DIR $XDG_CACHE_HOME/ansible/galaxy_cache
+
 set -x PYTHONPYCACHEPREFIX      $XDG_CACHE_HOME/python
 set -x PYTHON_HISTORY           $XDG_STATE_HOME/python/history
 set -x PYTHONUSERBASE           $XDG_DATA_HOME/python
+
+set -x CARGO_HOME               $XDG_DATA_HOME/cargo
+
+set -x RUFF_CACHE_DIR           $XDG_CACHE_HOME/ruff
+set -x GIT_CONFIG_GLOBAL        $XDG_CONFIG_HOME/git/config
 set -x HISTFILE                 $XDG_STATE_HOME/bash/history
-set -x CODEX_HOME               $HOME/.var/app/com.openai.codex/config/codex
-set -x CODEX_SQLITE_HOME        $HOME/.var/app/com.openai.codex/config/codex
+set -x GOPATH                   $XDG_DATA_HOME/go
+set -x GTK2_RC_FILES            $XDG_CONFIG_HOME/gtk-2.0/gtkrc
+set -x npm_config_cache         $XDG_CACHE_HOME/npm
+set -x REPO_CONFIG_DIR          $XDG_CONFIG_HOME
