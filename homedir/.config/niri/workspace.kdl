@@ -1,0 +1,9 @@
+workspace "background" {
+  open-on-output "DP-1"
+}
+
+window-rule {
+  match app-id=r#"^chromium-browser$"#
+  open-on-workspace "background"
+  open-focused false
+}
