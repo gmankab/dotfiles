@@ -1,0 +1,18 @@
+layout {
+    default-column-width { proportion 0.5; }
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+    gaps 16
+    struts {
+        left 16
+        right 16
+    }
+}
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+}
