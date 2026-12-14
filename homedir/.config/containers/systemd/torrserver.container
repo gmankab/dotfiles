@@ -1,0 +1,4 @@
+[Container]
+Image=ghcr.io/yourok/torrserver:latest
+PublishPort=8090:8090
+Volume=torrserver:/opt/ts
