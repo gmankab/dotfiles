@@ -1,0 +1,12 @@
+model_catalog_json = "/var/home/gmanka/.var/app/com.openai.codex/config/codex/venice-models.json"
+model_provider = "venice"
+model = "deepseek-v4-1-flash-1017-uncensored"
+
+[model_providers.venice]
+name = "Venice"
+base_url = "https://api.venice.ai/api/v1"
+wire_api = "responses"
+
+[model_providers.venice.auth]
+command = "/usr/bin/cat"
+args = ["/var/home/gmanka/.var/app/com.openai.codex/config/codex/keys/venice.key"]
