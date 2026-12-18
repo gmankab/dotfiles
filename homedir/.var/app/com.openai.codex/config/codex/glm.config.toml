@@ -1,0 +1,11 @@
+model_provider = "ZAI"
+
+[model_providers.ZAI]
+model_catalog_url = "https://api.z.ai/api/v1/models"
+name = "ZAI"
+base_url = "https://api.z.ai/api/v1"
+wire_api = "responses"
+
+[model_providers.ZAI.auth]
+command = "/usr/bin/cat"
+args = ["/var/home/gmanka/.var/app/com.openai.codex/config/codex/keys/glm.key"]
