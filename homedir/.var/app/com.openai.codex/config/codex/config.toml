@@ -1,6 +1,22 @@
 web_search = "live"
-tui.vim_mode_default = true
-tui.fullscreen_transcript = true
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
+[tui]
+vim_mode_default = true
+fullscreen_transcript = false
+status_line_use_colors = true
+status_line = [
+  "model-with-reasoning",
+  "current-dir",
+  "thread-name",
+  "used-tokens",
+  "git-branch",
+  "branch-changes",
+  "context-remaining",
+  "five-hour-limit",
+  "weekly-limit",
+]
 
 [tui.keymap.vim_normal]
 move_down = "n"
@@ -10,3 +26,22 @@ move_word_end = []
 [tui.keymap.pager]
 scroll_down = "n"
 scroll_up = "e"
+
+[tui.keymap.list]
+move_down = ["down", "ctrl-n", "ctrl-j", "j", "n"]
+move_up = ["up", "ctrl-p", "ctrl-k", "k", "e"]
+
+[mcp_servers.rea]
+command = "/usr/bin/toolbox"
+args = [
+  "run", "env",
+  "GHIDRA_INSTALL_DIR=/opt/ghidra",
+  "JAVA_HOME=/usr/lib/jvm/java",
+  "REA_ANALYSIS_PROVIDER=ghidra",
+  "REA_BINWALK_COMMAND=/usr/bin/binwalk",
+  "REA_UNBLOB_COMMAND=unblob",
+  "rea", "--mcp"
+]
+env_vars = ["XDG_RUNTIME_DIR"]
+startup_timeout_sec = 60
+tool_timeout_sec = 300
