@@ -3,6 +3,7 @@ Image=ghcr.io/yggdrasil-network/yggdrasil-go:develop
 ContainerName=ygg
 AddCapability=NET_ADMIN
 AddDevice=/dev/net/tun
+SecurityLabelDisable=true
 Volume=/etc/yggdrasil-network:/etc/yggdrasil-network:z
 Network=host
 
