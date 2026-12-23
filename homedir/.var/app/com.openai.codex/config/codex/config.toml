@@ -27,6 +27,9 @@ move_word_end = []
 scroll_down = "n"
 scroll_up = "e"
 
+[tui.keymap.approval]
+decline = "esc"
+
 [tui.keymap.list]
 move_down = ["down", "ctrl-n", "ctrl-j", "j", "n"]
 move_up = ["up", "ctrl-p", "ctrl-k", "k", "e"]
