@@ -1,2 +1,5 @@
 n forw-line
 e back-line
+
+#env
+LESS = -iRX
