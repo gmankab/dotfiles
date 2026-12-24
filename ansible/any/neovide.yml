@@ -10,4 +10,44 @@
 - name: clone nvim config
   git:
     repo: https://github.com/gmankab/nvim_config
-    dest: '{{ ansible_env.HOME }}/.var/app/dev.neovide.neovide/config/nvim'
+    dest: '{{ ansible_env.HOME }}/files/proj/lua/nvim_config'
+
+- name: share nvim directories
+  vars:
+    nvim_config: '{{ ansible_env.HOME }}/files/proj/lua/nvim_config'
+    flatpak_nvim: '{{ ansible_env.HOME }}/.var/app/io.neovim.nvim'
+    neovide: '{{ ansible_env.HOME }}/.var/app/dev.neovide.neovide'
+    nvim_links:
+      - src: '{{ nvim_config }}'
+        dest: '{{ ansible_env.HOME }}/.config/nvim'
+      - src: '{{ nvim_config }}'
+        dest: '{{ neovide }}/config/nvim'
+      - src: '{{ nvim_config }}'
+        dest: '{{ flatpak_nvim }}/config/nvim'
+      - src: '{{ neovide }}/cache/nvim'
+        dest: '{{ ansible_env.HOME }}/.cache/nvim'
+      - src: '{{ neovide }}/data/nvim'
+        dest: '{{ ansible_env.HOME }}/.local/share/nvim'
+      - src: '{{ neovide }}/.local/state/nvim'
+        dest: '{{ ansible_env.HOME }}/.local/state/nvim'
+      - src: '{{ neovide }}/cache/nvim'
+        dest: '{{ flatpak_nvim }}/cache/nvim'
+      - src: '{{ neovide }}/data/nvim'
+        dest: '{{ flatpak_nvim }}/data/nvim'
+      - src: '{{ neovide }}/.local/state/nvim'
+        dest: '{{ flatpak_nvim }}/.local/state/nvim'
+  block:
+    - name: create nvim directories
+      file:
+        path: '{{ item }}'
+        state: directory
+      vars:
+        sources: "{{ nvim_links | map(attribute='src') | list }}"
+        parents: "{{ nvim_links | map(attribute='dest') | map('dirname') | list }}"
+      loop: "{{ (sources + parents) | unique }}"
+    - name: link nvim directories
+      file:
+        src: '{{ item.src }}'
+        dest: '{{ item.dest }}'
+        state: link
+      loop: '{{ nvim_links }}'
