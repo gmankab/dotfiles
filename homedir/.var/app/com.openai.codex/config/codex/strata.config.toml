@@ -1,0 +1,13 @@
+model_provider = "strata"
+model = "DeepSeek-V4.1-Flash-1214"
+model_context_window = 32768
+show_raw_agent_reasoning = true
+
+[model_providers.strata]
+name = "Strata (local)"
+base_url = "http://127.0.0.1:8081/v1"
+wire_api = "responses"
+stream_idle_timeout_ms = 600000
+
+[model_providers.strata.capabilities]
+remote_compaction = "unsupported"
